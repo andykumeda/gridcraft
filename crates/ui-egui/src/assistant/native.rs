@@ -19,7 +19,7 @@ use craft_ai_native::codex::{CodexOptions, CodexProvider};
 use craft_ai_native::secrets::{KeyringStore, SecretStore};
 use craft_ai_native::storage::{HistoryStore, SharedStore};
 use craft_ai_native::{Cancellation, ChatProvider, HttpProvider, ModelRequest, TurnEvent, TurnRequest, resolve_choice, run_turn};
-use craft_ui::assistant::{Action, Activity, ChatSummary};
+use craft_assistant_ui::assistant::{Action, Activity, ChatSummary};
 use serde_json::Value;
 
 use super::host::{self, Guard, McpHost, Pending};

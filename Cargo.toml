@@ -4,7 +4,7 @@ members = ["crates/*", "apps/*", "xtask"]
 default-members = ["crates/*", "apps/gridcraft", "apps/gridcraft-cli", "xtask"]
 
 [workspace.package]
-version = "0.18.0"
+version = "0.19.1"
 edition = "2024"
 license = "MIT OR Apache-2.0"
 rust-version = "1.95"
@@ -13,10 +13,12 @@ repository = "https://github.com/storytold/gridcraft"
 [workspace.dependencies]
 craft-assistant = { git = "https://github.com/andykumeda/craft-libs", rev = "b3474c019d28054396931e8e295cec1b44e60009", version = "0.1.0" }
 craft-ai-core = { git = "https://github.com/andykumeda/craft-libs", rev = "b3474c019d28054396931e8e295cec1b44e60009" }
+craft-assistant-ui = { package = "craft-ui", git = "https://github.com/andykumeda/craft-libs", rev = "b3474c019d28054396931e8e295cec1b44e60009" }
 craft-ai-native = { git = "https://github.com/andykumeda/craft-libs", rev = "b3474c019d28054396931e8e295cec1b44e60009" }
 # internal
 gridcraft-core = { path = "crates/core" }
 gridcraft-numfmt = { path = "crates/numfmt" }
+gridcraft-sandbox = { path = "crates/sandbox" }
 gridcraft-formula = { path = "crates/formula" }
 gridcraft-functions = { path = "crates/functions" }
 gridcraft-model = { path = "crates/model" }
@@ -28,10 +30,9 @@ gridcraft-ui-egui = { path = "crates/ui-egui" }
 gridcraft-mcp = { path = "crates/mcp" }
 gridcraft-pdf = { path = "crates/pdf" }
 gridcraft-math = { path = "crates/math" }
-# Every craft-libs crate (craft-update and craft-window here, craft-ui in ui-egui, craft-print in
-# the app) comes from one craft-libs revision.
+# Core craft-libs crates share the upstream revision; the Assistant-only crates use the fork pinned above.
 # craft-update: app-specific pretend versions apply to startup and manual checks.
-craft-update = { git = "https://github.com/andykumeda/craft-libs", rev = "b3474c019d28054396931e8e295cec1b44e60009", version = "=0.1.0", features = ["egui"] }
+craft-update = { git = "https://github.com/storytold/craft-libs", rev = "6e03f65bf45181db77ba6229716e6624db9eb25b", version = "=0.1.0", features = ["egui"] }
 
 # foundation
 thiserror = "2"
@@ -74,7 +75,7 @@ skrifa = { version = "0.44", default-features = false, features = ["std"] }
 epaint_default_fonts = "0.37"
 # One native window per workbook: the window list, Window menu titles and the immediate-viewport
 # driver. Same craft-libs revision as craft-update above.
-craft-window = { version = "0.1.0", git = "https://github.com/andykumeda/craft-libs", rev = "b3474c019d28054396931e8e295cec1b44e60009", default-features = false, features = ["egui"] }
+craft-window = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "6e03f65bf45181db77ba6229716e6624db9eb25b", default-features = false, features = ["egui"] }
 
 [workspace.lints.rust]
 unsafe_code = "forbid"
@@ -102,18 +103,18 @@ debug = 0
 
 # Keep the complete egui family and native event bridge on reviewed fork commits.
 [patch.crates-io]
-ecolor = { git = "https://github.com/storytold/egui.git", rev = "6d518fc799681571963842f95b55a6b68431b15a" }
-emath = { git = "https://github.com/storytold/egui.git", rev = "6d518fc799681571963842f95b55a6b68431b15a" }
-epaint = { git = "https://github.com/storytold/egui.git", rev = "6d518fc799681571963842f95b55a6b68431b15a" }
-epaint_default_fonts = { git = "https://github.com/storytold/egui.git", rev = "6d518fc799681571963842f95b55a6b68431b15a" }
-egui = { git = "https://github.com/storytold/egui.git", rev = "6d518fc799681571963842f95b55a6b68431b15a" }
-egui-winit = { git = "https://github.com/storytold/egui.git", rev = "6d518fc799681571963842f95b55a6b68431b15a" }
-egui-wgpu = { git = "https://github.com/storytold/egui.git", rev = "6d518fc799681571963842f95b55a6b68431b15a" }
-egui_glow = { git = "https://github.com/storytold/egui.git", rev = "6d518fc799681571963842f95b55a6b68431b15a" }
-egui_extras = { git = "https://github.com/storytold/egui.git", rev = "6d518fc799681571963842f95b55a6b68431b15a" }
-egui_kittest = { git = "https://github.com/storytold/egui.git", rev = "6d518fc799681571963842f95b55a6b68431b15a" }
-egui_system_font_provider = { git = "https://github.com/storytold/egui.git", rev = "6d518fc799681571963842f95b55a6b68431b15a" }
-eframe = { git = "https://github.com/storytold/egui.git", rev = "6d518fc799681571963842f95b55a6b68431b15a" }
-egui_demo_lib = { git = "https://github.com/storytold/egui.git", rev = "6d518fc799681571963842f95b55a6b68431b15a" }
-egui_inspection = { git = "https://github.com/storytold/egui.git", rev = "6d518fc799681571963842f95b55a6b68431b15a" }
+ecolor = { git = "https://github.com/storytold/egui.git", rev = "6a21cf9550a35450e568e61e6dd1abf385cbfb5a" }
+emath = { git = "https://github.com/storytold/egui.git", rev = "6a21cf9550a35450e568e61e6dd1abf385cbfb5a" }
+epaint = { git = "https://github.com/storytold/egui.git", rev = "6a21cf9550a35450e568e61e6dd1abf385cbfb5a" }
+epaint_default_fonts = { git = "https://github.com/storytold/egui.git", rev = "6a21cf9550a35450e568e61e6dd1abf385cbfb5a" }
+egui = { git = "https://github.com/storytold/egui.git", rev = "6a21cf9550a35450e568e61e6dd1abf385cbfb5a" }
+egui-winit = { git = "https://github.com/storytold/egui.git", rev = "6a21cf9550a35450e568e61e6dd1abf385cbfb5a" }
+egui-wgpu = { git = "https://github.com/storytold/egui.git", rev = "6a21cf9550a35450e568e61e6dd1abf385cbfb5a" }
+egui_glow = { git = "https://github.com/storytold/egui.git", rev = "6a21cf9550a35450e568e61e6dd1abf385cbfb5a" }
+egui_extras = { git = "https://github.com/storytold/egui.git", rev = "6a21cf9550a35450e568e61e6dd1abf385cbfb5a" }
+egui_kittest = { git = "https://github.com/storytold/egui.git", rev = "6a21cf9550a35450e568e61e6dd1abf385cbfb5a" }
+egui_system_font_provider = { git = "https://github.com/storytold/egui.git", rev = "6a21cf9550a35450e568e61e6dd1abf385cbfb5a" }
+eframe = { git = "https://github.com/storytold/egui.git", rev = "6a21cf9550a35450e568e61e6dd1abf385cbfb5a" }
+egui_demo_lib = { git = "https://github.com/storytold/egui.git", rev = "6a21cf9550a35450e568e61e6dd1abf385cbfb5a" }
+egui_inspection = { git = "https://github.com/storytold/egui.git", rev = "6a21cf9550a35450e568e61e6dd1abf385cbfb5a" }
 winit = { git = "https://github.com/storytold/winit.git", rev = "a517b3846ee8457d84ee4975110bfda6797c44dc" }

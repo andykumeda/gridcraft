@@ -25,15 +25,6 @@ impl Default for Runtime {
 }
 
 impl SheetApp {
-    /// Uses only explicitly configured assistant-enabled releases; never falls back upstream.
-    /// Call when attaching the independently installed assistant bridge. An explicit update
-    /// opt-out remains in force.
-    #[cfg(not(target_arch = "wasm32"))]
-    pub fn configure_assistant_updates(&mut self, bridge_protocol: u32) {
-        let root = craft_ai_native::storage::SharedStore::default_root().map_err(|error| error.to_string());
-        self.updates_rt.updater = craft_update::custom::updater(&crate::UPDATE_APP, env!("CARGO_PKG_VERSION"), root, bridge_protocol);
-    }
-
     /// Externally managed packages must not install a different app build over themselves.
     pub fn disable_updates(&mut self) {
         self.updates_rt.disabled = true;
@@ -120,14 +111,15 @@ mod tests {
     use super::*;
 
     #[test]
-    fn preview_blocks_startup_and_manual_updates() {
+    #[cfg(not(target_arch = "wasm32"))]
+    fn enabling_assistant_blocks_startup_and_manual_updates() {
         let mut app = SheetApp::new(gridcraft_engine::Session::new(), Default::default());
         assert!(!app.updates_rt.disabled);
         start(&mut app, false);
         start(&mut app, true);
         assert!(app.updates_rt.startup && app.updates_rt.manual);
-        app.disable_updates();
-        app.configure_assistant_updates(1);
+        app.enable_shared_assistant();
+        assert!(app.updates_rt.disabled);
         assert!(!app.updates_rt.startup && !app.updates_rt.manual);
         start(&mut app, false);
         start(&mut app, true);

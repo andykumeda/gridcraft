@@ -1004,9 +1004,9 @@ dependencies = [
  "craft-ai-native",
  "craft-assistant-bridge",
  "craft-assistant-install",
- "craft-fonts-build",
- "craft-ui",
- "craft-update",
+ "craft-fonts-build 0.1.0 (git+https://github.com/andykumeda/craft-libs?rev=b3474c019d28054396931e8e295cec1b44e60009)",
+ "craft-ui 0.1.0 (git+https://github.com/andykumeda/craft-libs?rev=b3474c019d28054396931e8e295cec1b44e60009)",
+ "craft-update 0.1.0 (git+https://github.com/andykumeda/craft-libs?rev=b3474c019d28054396931e8e295cec1b44e60009)",
  "egui",
  "semver",
  "serde",
@@ -1031,7 +1031,7 @@ version = "0.1.0"
 source = "git+https://github.com/andykumeda/craft-libs?rev=b3474c019d28054396931e8e295cec1b44e60009#b3474c019d28054396931e8e295cec1b44e60009"
 dependencies = [
  "craft-atomic",
- "craft-update",
+ "craft-update 0.1.0 (git+https://github.com/andykumeda/craft-libs?rev=b3474c019d28054396931e8e295cec1b44e60009)",
  "flate2",
  "semver",
  "serde",
@@ -1052,7 +1052,35 @@ dependencies = [
 [[package]]
 name = "craft-fonts-build"
 version = "0.1.0"
+source = "git+https://github.com/storytold/craft-libs?rev=6e03f65bf45181db77ba6229716e6624db9eb25b#6e03f65bf45181db77ba6229716e6624db9eb25b"
+
+[[package]]
+name = "craft-fonts-build"
+version = "0.1.0"
 source = "git+https://github.com/andykumeda/craft-libs?rev=b3474c019d28054396931e8e295cec1b44e60009#b3474c019d28054396931e8e295cec1b44e60009"
+
+[[package]]
+name = "craft-i18n"
+version = "0.1.0"
+source = "git+https://github.com/storytold/craft-libs?rev=6e03f65bf45181db77ba6229716e6624db9eb25b#6e03f65bf45181db77ba6229716e6624db9eb25b"
+dependencies = [
+ "fixed_decimal",
+ "icu_decimal",
+ "icu_locale_core",
+ "icu_locale_fallback",
+ "icu_normalizer",
+ "icu_plurals",
+ "icu_properties",
+ "icu_provider",
+ "icu_provider_adapters",
+ "icu_provider_blob",
+ "log",
+ "objc2-foundation 0.3.2",
+ "sys-locale",
+ "unicode-bidi",
+ "windows-registry",
+ "writeable",
+]
 
 [[package]]
 name = "craft-i18n"
@@ -1080,7 +1108,7 @@ dependencies = [
 [[package]]
 name = "craft-print"
 version = "0.1.0"
-source = "git+https://github.com/andykumeda/craft-libs?rev=b3474c019d28054396931e8e295cec1b44e60009#b3474c019d28054396931e8e295cec1b44e60009"
+source = "git+https://github.com/storytold/craft-libs?rev=6e03f65bf45181db77ba6229716e6624db9eb25b#6e03f65bf45181db77ba6229716e6624db9eb25b"
 dependencies = [
  "craft-winprint-gdi",
  "log",
@@ -1094,11 +1122,31 @@ dependencies = [
 [[package]]
 name = "craft-ui"
 version = "0.1.0"
+source = "git+https://github.com/storytold/craft-libs?rev=6e03f65bf45181db77ba6229716e6624db9eb25b#6e03f65bf45181db77ba6229716e6624db9eb25b"
+dependencies = [
+ "craft-fonts-build 0.1.0 (git+https://github.com/storytold/craft-libs?rev=6e03f65bf45181db77ba6229716e6624db9eb25b)",
+ "craft-i18n 0.1.0 (git+https://github.com/storytold/craft-libs?rev=6e03f65bf45181db77ba6229716e6624db9eb25b)",
+ "egui",
+ "epaint",
+ "js-sys",
+ "log",
+ "objc2 0.6.5",
+ "objc2-app-kit 0.3.2",
+ "objc2-foundation 0.3.2",
+ "skrifa",
+ "wasm-bindgen",
+ "wasm-bindgen-futures",
+ "web-sys",
+]
+
+[[package]]
+name = "craft-ui"
+version = "0.1.0"
 source = "git+https://github.com/andykumeda/craft-libs?rev=b3474c019d28054396931e8e295cec1b44e60009#b3474c019d28054396931e8e295cec1b44e60009"
 dependencies = [
  "craft-ai-core",
- "craft-fonts-build",
- "craft-i18n",
+ "craft-fonts-build 0.1.0 (git+https://github.com/andykumeda/craft-libs?rev=b3474c019d28054396931e8e295cec1b44e60009)",
+ "craft-i18n 0.1.0 (git+https://github.com/andykumeda/craft-libs?rev=b3474c019d28054396931e8e295cec1b44e60009)",
  "egui",
  "epaint",
  "js-sys",
@@ -1115,7 +1163,7 @@ dependencies = [
 [[package]]
 name = "craft-update"
 version = "0.1.0"
-source = "git+https://github.com/andykumeda/craft-libs?rev=b3474c019d28054396931e8e295cec1b44e60009#b3474c019d28054396931e8e295cec1b44e60009"
+source = "git+https://github.com/storytold/craft-libs?rev=6e03f65bf45181db77ba6229716e6624db9eb25b#6e03f65bf45181db77ba6229716e6624db9eb25b"
 dependencies = [
  "chrono",
  "dunce",
@@ -1123,6 +1171,31 @@ dependencies = [
  "flate2",
  "getrandom 0.3.4",
  "image",
+ "log",
+ "plist",
+ "rustix 1.1.5",
+ "semver",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "tar",
+ "tempfile",
+ "ureq",
+ "verifysign",
+ "winreg",
+ "winsafe",
+ "zip 9.1.0",
+]
+
+[[package]]
+name = "craft-update"
+version = "0.1.0"
+source = "git+https://github.com/andykumeda/craft-libs?rev=b3474c019d28054396931e8e295cec1b44e60009#b3474c019d28054396931e8e295cec1b44e60009"
+dependencies = [
+ "chrono",
+ "dunce",
+ "flate2",
+ "getrandom 0.3.4",
  "log",
  "plist",
  "semver",
@@ -1161,7 +1234,7 @@ dependencies = [
 [[package]]
 name = "craft-window"
 version = "0.1.0"
-source = "git+https://github.com/andykumeda/craft-libs?rev=b3474c019d28054396931e8e295cec1b44e60009#b3474c019d28054396931e8e295cec1b44e60009"
+source = "git+https://github.com/storytold/craft-libs?rev=6e03f65bf45181db77ba6229716e6624db9eb25b#6e03f65bf45181db77ba6229716e6624db9eb25b"
 dependencies = [
  "egui",
  "objc2 0.6.5",
@@ -1456,7 +1529,7 @@ checksum = "92773504d58c093f6de2459af4af33faa518c13451eb8f2b5698ed3d36e7c813"
 [[package]]
 name = "ecolor"
 version = "0.37.0"
-source = "git+https://github.com/storytold/egui.git?rev=6d518fc799681571963842f95b55a6b68431b15a#6d518fc799681571963842f95b55a6b68431b15a"
+source = "git+https://github.com/storytold/egui.git?rev=6a21cf9550a35450e568e61e6dd1abf385cbfb5a#6a21cf9550a35450e568e61e6dd1abf385cbfb5a"
 dependencies = [
  "bytemuck",
  "emath",
@@ -1466,7 +1539,7 @@ dependencies = [
 [[package]]
 name = "eframe"
 version = "0.37.0"
-source = "git+https://github.com/storytold/egui.git?rev=6d518fc799681571963842f95b55a6b68431b15a#6d518fc799681571963842f95b55a6b68431b15a"
+source = "git+https://github.com/storytold/egui.git?rev=6a21cf9550a35450e568e61e6dd1abf385cbfb5a#6a21cf9550a35450e568e61e6dd1abf385cbfb5a"
 dependencies = [
  "ahash",
  "bytemuck",
@@ -1501,7 +1574,7 @@ dependencies = [
 [[package]]
 name = "egui"
 version = "0.37.0"
-source = "git+https://github.com/storytold/egui.git?rev=6d518fc799681571963842f95b55a6b68431b15a#6d518fc799681571963842f95b55a6b68431b15a"
+source = "git+https://github.com/storytold/egui.git?rev=6a21cf9550a35450e568e61e6dd1abf385cbfb5a#6a21cf9550a35450e568e61e6dd1abf385cbfb5a"
 dependencies = [
  "accesskit",
  "ahash",
@@ -1521,7 +1594,7 @@ dependencies = [
 [[package]]
 name = "egui-wgpu"
 version = "0.37.0"
-source = "git+https://github.com/storytold/egui.git?rev=6d518fc799681571963842f95b55a6b68431b15a#6d518fc799681571963842f95b55a6b68431b15a"
+source = "git+https://github.com/storytold/egui.git?rev=6a21cf9550a35450e568e61e6dd1abf385cbfb5a#6a21cf9550a35450e568e61e6dd1abf385cbfb5a"
 dependencies = [
  "ahash",
  "bytemuck",
@@ -1540,7 +1613,7 @@ dependencies = [
 [[package]]
 name = "egui-winit"
 version = "0.37.0"
-source = "git+https://github.com/storytold/egui.git?rev=6d518fc799681571963842f95b55a6b68431b15a#6d518fc799681571963842f95b55a6b68431b15a"
+source = "git+https://github.com/storytold/egui.git?rev=6a21cf9550a35450e568e61e6dd1abf385cbfb5a#6a21cf9550a35450e568e61e6dd1abf385cbfb5a"
 dependencies = [
  "accesskit_winit",
  "arboard",
@@ -1565,7 +1638,7 @@ dependencies = [
 [[package]]
 name = "egui_extras"
 version = "0.37.0"
-source = "git+https://github.com/storytold/egui.git?rev=6d518fc799681571963842f95b55a6b68431b15a#6d518fc799681571963842f95b55a6b68431b15a"
+source = "git+https://github.com/storytold/egui.git?rev=6a21cf9550a35450e568e61e6dd1abf385cbfb5a#6a21cf9550a35450e568e61e6dd1abf385cbfb5a"
 dependencies = [
  "ahash",
  "egui",
@@ -1578,7 +1651,7 @@ dependencies = [
 [[package]]
 name = "egui_glow"
 version = "0.37.0"
-source = "git+https://github.com/storytold/egui.git?rev=6d518fc799681571963842f95b55a6b68431b15a#6d518fc799681571963842f95b55a6b68431b15a"
+source = "git+https://github.com/storytold/egui.git?rev=6a21cf9550a35450e568e61e6dd1abf385cbfb5a#6a21cf9550a35450e568e61e6dd1abf385cbfb5a"
 dependencies = [
  "bytemuck",
  "egui",
@@ -1591,7 +1664,7 @@ dependencies = [
 [[package]]
 name = "egui_kittest"
 version = "0.37.0"
-source = "git+https://github.com/storytold/egui.git?rev=6d518fc799681571963842f95b55a6b68431b15a#6d518fc799681571963842f95b55a6b68431b15a"
+source = "git+https://github.com/storytold/egui.git?rev=6a21cf9550a35450e568e61e6dd1abf385cbfb5a#6a21cf9550a35450e568e61e6dd1abf385cbfb5a"
 dependencies = [
  "dify",
  "eframe",
@@ -1617,7 +1690,7 @@ checksum = "0e9c71c2167ca323c882b99918929403426e2373ea17242ff5653e0d5e1058be"
 [[package]]
 name = "emath"
 version = "0.37.0"
-source = "git+https://github.com/storytold/egui.git?rev=6d518fc799681571963842f95b55a6b68431b15a#6d518fc799681571963842f95b55a6b68431b15a"
+source = "git+https://github.com/storytold/egui.git?rev=6a21cf9550a35450e568e61e6dd1abf385cbfb5a#6a21cf9550a35450e568e61e6dd1abf385cbfb5a"
 dependencies = [
  "bytemuck",
  "serde",
@@ -1698,7 +1771,7 @@ dependencies = [
 [[package]]
 name = "epaint"
 version = "0.37.0"
-source = "git+https://github.com/storytold/egui.git?rev=6d518fc799681571963842f95b55a6b68431b15a#6d518fc799681571963842f95b55a6b68431b15a"
+source = "git+https://github.com/storytold/egui.git?rev=6a21cf9550a35450e568e61e6dd1abf385cbfb5a#6a21cf9550a35450e568e61e6dd1abf385cbfb5a"
 dependencies = [
  "ahash",
  "bytemuck",
@@ -1725,7 +1798,7 @@ dependencies = [
 [[package]]
 name = "epaint_default_fonts"
 version = "0.37.0"
-source = "git+https://github.com/storytold/egui.git?rev=6d518fc799681571963842f95b55a6b68431b15a#6d518fc799681571963842f95b55a6b68431b15a"
+source = "git+https://github.com/storytold/egui.git?rev=6a21cf9550a35450e568e61e6dd1abf385cbfb5a#6a21cf9550a35450e568e61e6dd1abf385cbfb5a"
 
 [[package]]
 name = "equivalent"
@@ -2232,18 +2305,19 @@ dependencies = [
 
 [[package]]
 name = "gridcraft"
-version = "0.18.0"
+version = "0.19.1"
 dependencies = [
  "arboard",
  "chrono",
  "craft-print",
- "craft-update",
+ "craft-update 0.1.0 (git+https://github.com/storytold/craft-libs?rev=6e03f65bf45181db77ba6229716e6624db9eb25b)",
  "eframe",
  "egui",
  "fmv-macos-events",
  "getrandom 0.4.3",
  "gridcraft-engine",
  "gridcraft-mcp",
+ "gridcraft-sandbox",
  "gridcraft-ui-egui",
  "image",
  "log",
@@ -2259,7 +2333,7 @@ dependencies = [
 
 [[package]]
 name = "gridcraft-calc"
-version = "0.18.0"
+version = "0.19.1"
 dependencies = [
  "gridcraft-core",
  "gridcraft-formula",
@@ -2271,7 +2345,7 @@ dependencies = [
 
 [[package]]
 name = "gridcraft-chart"
-version = "0.18.0"
+version = "0.19.1"
 dependencies = [
  "gridcraft-calc",
  "gridcraft-core",
@@ -2282,10 +2356,11 @@ dependencies = [
 
 [[package]]
 name = "gridcraft-cli"
-version = "0.18.0"
+version = "0.19.1"
 dependencies = [
  "gridcraft-engine",
  "gridcraft-mcp",
+ "gridcraft-sandbox",
  "log",
  "quick-xml 0.41.0",
  "serde_json",
@@ -2294,7 +2369,7 @@ dependencies = [
 
 [[package]]
 name = "gridcraft-core"
-version = "0.18.0"
+version = "0.19.1"
 dependencies = [
  "chrono",
  "js-sys",
@@ -2305,7 +2380,7 @@ dependencies = [
 
 [[package]]
 name = "gridcraft-engine"
-version = "0.18.0"
+version = "0.19.1"
 dependencies = [
  "gridcraft-calc",
  "gridcraft-chart",
@@ -2328,7 +2403,7 @@ dependencies = [
 
 [[package]]
 name = "gridcraft-formula"
-version = "0.18.0"
+version = "0.19.1"
 dependencies = [
  "gridcraft-core",
  "serde",
@@ -2337,7 +2412,7 @@ dependencies = [
 
 [[package]]
 name = "gridcraft-functions"
-version = "0.18.0"
+version = "0.19.1"
 dependencies = [
  "gridcraft-core",
  "regex",
@@ -2345,7 +2420,7 @@ dependencies = [
 
 [[package]]
 name = "gridcraft-math"
-version = "0.18.0"
+version = "0.19.1"
 dependencies = [
  "ratex-font",
  "ratex-layout",
@@ -2355,7 +2430,7 @@ dependencies = [
 
 [[package]]
 name = "gridcraft-mcp"
-version = "0.18.0"
+version = "0.19.1"
 dependencies = [
  "gridcraft-engine",
  "log",
@@ -2364,7 +2439,7 @@ dependencies = [
 
 [[package]]
 name = "gridcraft-model"
-version = "0.18.0"
+version = "0.19.1"
 dependencies = [
  "gridcraft-core",
  "gridcraft-formula",
@@ -2377,25 +2452,37 @@ dependencies = [
 
 [[package]]
 name = "gridcraft-numfmt"
-version = "0.18.0"
+version = "0.19.1"
 dependencies = [
  "gridcraft-core",
 ]
 
 [[package]]
 name = "gridcraft-pdf"
-version = "0.18.0"
+version = "0.19.1"
+
+[[package]]
+name = "gridcraft-sandbox"
+version = "0.19.1"
+dependencies = [
+ "landlock",
+ "libc",
+ "nix 0.31.3",
+ "seccompiler",
+ "thiserror 2.0.21",
+]
 
 [[package]]
 name = "gridcraft-ui-egui"
-version = "0.18.0"
+version = "0.19.1"
 dependencies = [
  "chrono",
  "craft-ai-core",
  "craft-ai-native",
  "craft-assistant",
- "craft-ui",
- "craft-update",
+ "craft-ui 0.1.0 (git+https://github.com/storytold/craft-libs?rev=6e03f65bf45181db77ba6229716e6624db9eb25b)",
+ "craft-ui 0.1.0 (git+https://github.com/andykumeda/craft-libs?rev=b3474c019d28054396931e8e295cec1b44e60009)",
+ "craft-update 0.1.0 (git+https://github.com/storytold/craft-libs?rev=6e03f65bf45181db77ba6229716e6624db9eb25b)",
  "craft-window",
  "egui",
  "egui_extras",
@@ -2412,6 +2499,7 @@ dependencies = [
  "skrifa",
  "sys-locale",
  "toml",
+ "unicode-bidi",
  "web-sys",
  "web-time",
  "zbus 5.19.0",
@@ -2419,7 +2507,7 @@ dependencies = [
 
 [[package]]
 name = "gridcraft-web"
-version = "0.18.0"
+version = "0.19.1"
 dependencies = [
  "craft-web-api",
  "craft-web-host",
@@ -2438,7 +2526,7 @@ dependencies = [
 
 [[package]]
 name = "gridcraft-xlsx"
-version = "0.18.0"
+version = "0.19.1"
 dependencies = [
  "aes 0.9.3",
  "gridcraft-core",
@@ -3130,6 +3218,17 @@ dependencies = [
  "euclid",
  "polycool",
  "smallvec",
+]
+
+[[package]]
+name = "landlock"
+version = "0.4.7"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "4cca98e95f35b29d469dade6724c6f96cec9236640f745a0e99b0334ec320ab1"
+dependencies = [
+ "enumflags2",
+ "libc",
+ "thiserror 2.0.21",
 ]
 
 [[package]]
@@ -4926,6 +5025,15 @@ dependencies = [
  "log",
  "smithay-client-toolkit 0.19.2",
  "tiny-skia",
+]
+
+[[package]]
+name = "seccompiler"
+version = "0.5.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a4ae55de56877481d112a559bbc12667635fdaf5e005712fd4e2b2fa50ffc884"
+dependencies = [
+ "libc",
 ]
 
 [[package]]
@@ -6993,7 +7101,7 @@ dependencies = [
 [[package]]
 name = "winprint"
 version = "0.2.1"
-source = "git+https://github.com/storytold/winprint.rs?rev=51934db382f225454cf152a8657eb03789be63c4#51934db382f225454cf152a8657eb03789be63c4"
+source = "git+https://github.com/storytold/winprint.rs?rev=bc06a7c48b768eb27a828c7986f6d2868b245ee0#bc06a7c48b768eb27a828c7986f6d2868b245ee0"
 dependencies = [
  "flate2",
  "fmt-derive",
@@ -7008,6 +7116,7 @@ dependencies = [
  "windows",
  "windows-core",
  "windows-implement",
+ "windows-numerics",
  "xml",
 ]
 
@@ -7192,7 +7301,7 @@ checksum = "e450f9b2ed1dff33c94c12589a87338689467b9c4f5d8a5710bd09a847d2c8a7"
 
 [[package]]
 name = "xtask"
-version = "0.18.0"
+version = "0.19.1"
 dependencies = [
  "gridcraft-engine",
  "serde_json",
@@ -7638,14 +7747,14 @@ dependencies = [
 [[patch.unused]]
 name = "egui_demo_lib"
 version = "0.37.0"
-source = "git+https://github.com/storytold/egui.git?rev=6d518fc799681571963842f95b55a6b68431b15a#6d518fc799681571963842f95b55a6b68431b15a"
+source = "git+https://github.com/storytold/egui.git?rev=6a21cf9550a35450e568e61e6dd1abf385cbfb5a#6a21cf9550a35450e568e61e6dd1abf385cbfb5a"
 
 [[patch.unused]]
 name = "egui_inspection"
 version = "0.37.0"
-source = "git+https://github.com/storytold/egui.git?rev=6d518fc799681571963842f95b55a6b68431b15a#6d518fc799681571963842f95b55a6b68431b15a"
+source = "git+https://github.com/storytold/egui.git?rev=6a21cf9550a35450e568e61e6dd1abf385cbfb5a#6a21cf9550a35450e568e61e6dd1abf385cbfb5a"
 
 [[patch.unused]]
 name = "egui_system_font_provider"
 version = "0.37.0"
-source = "git+https://github.com/storytold/egui.git?rev=6d518fc799681571963842f95b55a6b68431b15a#6d518fc799681571963842f95b55a6b68431b15a"
+source = "git+https://github.com/storytold/egui.git?rev=6a21cf9550a35450e568e61e6dd1abf385cbfb5a#6a21cf9550a35450e568e61e6dd1abf385cbfb5a"

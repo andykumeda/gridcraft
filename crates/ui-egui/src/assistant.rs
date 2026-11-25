@@ -1,6 +1,6 @@
 //! GridCraft's host adapter for the reusable Craft assistant.
 
-use craft_ui::assistant::{Action, State};
+use craft_assistant_ui::assistant::{Action, State};
 use serde_json::{Value, json};
 
 use crate::SheetApp;
@@ -50,7 +50,7 @@ impl Drop for Assistant {
 }
 
 impl SheetApp {
-    /// Attaches the independently installed assistant and its explicit app-update source.
+    /// Attaches the independently installed assistant and reserves app updates for the managed launcher.
     /// Desktop entry points call this once before startup update checks.
     #[cfg(not(target_arch = "wasm32"))]
     pub fn enable_shared_assistant(&mut self) {
@@ -58,7 +58,7 @@ impl SheetApp {
         self.assistant.remote.enabled = true;
         self.assistant.enabled = true;
         self.assistant.widget.available = true;
-        self.configure_assistant_updates(craft_assistant::config::compatibility().protocol);
+        self.disable_updates();
     }
 }
 
@@ -163,7 +163,7 @@ pub fn pane(app: &mut SheetApp, ui: &mut egui::Ui) {
     }
     let id = egui::Id::unique(("assistant", app.session.active_window()));
     let language = app.ui.language;
-    let actions = craft_ui::assistant::show(ui, id, &mut app.assistant.widget, |text| language.tr(text).into());
+    let actions = craft_assistant_ui::assistant::show(ui, id, &mut app.assistant.widget, |text| language.tr(text).into());
     apply_actions(app, actions);
 }
 
@@ -183,7 +183,7 @@ pub fn settings(app: &mut SheetApp, ui: &mut egui::Ui) {
     let id = egui::Id::unique(("assistant_settings", app.session.active_window()));
     let language = app.ui.language;
     ui.small(&app.assistant.effective);
-    let actions = craft_ui::assistant::settings(ui, id, &mut app.assistant.widget.settings, |text| language.tr(text).into());
+    let actions = craft_assistant_ui::assistant::settings(ui, id, &mut app.assistant.widget.settings, |text| language.tr(text).into());
     apply_actions(app, actions);
 }
 

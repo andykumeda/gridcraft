@@ -19,6 +19,8 @@ no stock-package fallback. The MacBook receives signed artifacts from the Mini, 
 reachable for a new build. The trusted builder policy is configured in the user-owned
 `~/Library/Application Support/ArtCraft Launcher/assistant-updates.json`.
 
+The managed Assistant host also disables the built-in updater when it enables the shared Assistant. The standard wrapper retains its explicit update-disable flag. Standalone custom previews do not replace this managed production packaging.
+
 The normal app wrapper disables its built-in updater. Preserve the managed launcher's own
 self-update protection too; ordinary upstream app/launcher packages are not this delivery route.
 The separately installed helper keeps its independent update lifecycle. Current source and
