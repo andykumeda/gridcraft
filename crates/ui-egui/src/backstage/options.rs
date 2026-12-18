@@ -31,10 +31,23 @@ pub(super) fn options(app: &mut SheetApp, ui: &mut Ui) {
     if ui.checkbox(&mut autosave, lang.tr("Save .xlsx workbooks automatically after every change")).changed() {
         app.toggle_autosave();
     }
+    if let Some((calc, view)) = app.session.active().map(|d| (d.wb.calc.clone(), d.wb.view)) {
+        workbook_options(app, ui, lang, &calc, view);
+    }
+    // Last, because its height changes as its settings load: nothing below it moves.
     ui.add_space(18.0);
     section(ui, lang, "Assistant");
     crate::assistant::settings(app, ui);
-    let Some((calc, view)) = app.session.active().map(|d| (d.wb.calc.clone(), d.wb.view)) else { return };
+}
+
+/// The display and calculation options saved with the active workbook.
+fn workbook_options(
+    app: &mut SheetApp,
+    ui: &mut Ui,
+    lang: Language,
+    calc: &gridcraft_engine::model::CalcSettings,
+    view: gridcraft_engine::model::WorkbookView,
+) {
     ui.add_space(18.0);
     // Excel's Advanced › Display options for this workbook: saved with the workbook (#3101).
     section(ui, lang, "Display options for this workbook");
@@ -51,7 +64,7 @@ pub(super) fn options(app: &mut SheetApp, ui: &mut Ui) {
     ui.add_space(18.0);
     section(ui, lang, "Formulas");
     ui.label(lang.tr("Workbook calculation"));
-    calc_options(app, ui, lang, &calc);
+    calc_options(app, ui, lang, calc);
     ui.add_space(6.0);
     dim(ui, lang.tr("Calculation settings are saved with the workbook."));
 }
@@ -66,7 +79,7 @@ fn general_options(app: &mut SheetApp, ui: &mut Ui, lang: Language) {
             "dark" => "Dark",
             _ => "Light",
         };
-        craft_ui::ComboBox::from_id_salt("backstage_theme")
+        egui::ComboBox::from_id_salt("backstage_theme")
             .width(160.0)
             .selected_text(lang.tr(current))
             .show_ui(ui, |ui| {
@@ -80,7 +93,7 @@ fn general_options(app: &mut SheetApp, ui: &mut Ui, lang: Language) {
             .labelled_by(label.id);
         ui.end_row();
         let label = ui.label(lang.tr("Interface language"));
-        craft_ui::ComboBox::from_id_salt("backstage_language")
+        egui::ComboBox::from_id_salt("backstage_language")
             .width(160.0)
             .selected_text(lang.name())
             .show_ui(ui, |ui| {
